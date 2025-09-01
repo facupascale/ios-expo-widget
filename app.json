@@ -9,14 +9,28 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      // Update with your Apple Team ID
+      "appleTeamId": "",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.facupascale.mywidget",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.facupascale.mywidget"
+        ]
+      },
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.facupascale.mywidget"
     },
     "web": {
       "bundler": "metro",
@@ -32,6 +46,21 @@
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
+        }
+      ],
+      [
+        "@bacons/apple-targets",
+        {
+          "targets": [
+            {
+              "name": "widget",
+              "infoPlist": {
+                "NSAppTransportSecurity": {
+                  "NSAllowsArbitraryLoads": true
+                }
+              }
+            }
+          ]
         }
       ]
     ],
